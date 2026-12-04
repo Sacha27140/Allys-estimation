@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Build a compact commune price index from the open DVF dataset."""
 import csv, io, json, os, re, sys, unicodedata
-from datetime import datetime, timezone
 from urllib.request import Request, urlopen
 
 SOURCE_URL = "https://www.data.gouv.fr/api/1/datasets/r/a5017c49-caa9-43bb-a844-a38cc2a62a35"
@@ -60,7 +59,6 @@ def main():
     data = {
         "source": "DVF — DGFiP / OpenParcels, licence ouverte",
         "source_url": "https://www.data.gouv.fr/datasets/prix-immobiliers-medians-au-m2-par-commune-dvf-2024-2025",
-        "generated_at": datetime.now(timezone.utc).isoformat(),
         "communes": {key: value for key, value in rows}
     }
     os.makedirs("data", exist_ok=True)
