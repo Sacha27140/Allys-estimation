@@ -22,7 +22,8 @@ function calc(){if(!firstname.value||!lastname.value||!phone.value||!email.value
   if(local && Number(local[salesIndex])>=10 && Number(local[kindIndex])>0){base=Number(local[kindIndex]);}
   else {base=prices[norm(city.value)]||prices.default;if(type.value==="Appartement")base*=.96;}let f=1;let st=state.value;if(st.includes("Très"))f+=.07;if(st.includes("Travaux"))f-=.08;if(st.includes("rénover"))f-=.16;let d=dpe.value;if(d==="A")f+=.04;if(d==="B")f+=.03;if(d==="E")f-=.04;if(d==="F")f-=.09;if(d==="G")f-=.14;if(garage.checked)f+=.025;if(garden.checked&&type.value==="Maison")f+=.025;if(pool.checked)f+=.025;if(outbuilding.checked)f+=.015;if(basement.checked)f+=.01;let landVal=0;if(type.value==="Maison"&&Number(land.value)>500)landVal=Math.min((Number(land.value)-500)*35,25000);let c=euro(Number(surface.value)*base*f+landVal),lo=euro(c*.92),hi=euro(c*1.08);range.textContent=lo.toLocaleString("fr-FR")+" € à "+hi.toLocaleString("fr-FR")+" €";central.textContent="Valeur indicative centrale : "+c.toLocaleString("fr-FR")+" €";for(let i=1;i<=4;i++)document.getElementById("s"+i).classList.add("hidden");result.classList.remove("hidden")}
 const originalCalc=calc;
-calc=async function(){\n  await dvfReady;
+calc=async function(){
+  await dvfReady;
   originalCalc();
   if(!result.classList.contains("hidden")){
     const data={
