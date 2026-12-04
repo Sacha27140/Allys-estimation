@@ -1,6 +1,8 @@
 name: Actualisation mensuelle des références DVF
 
 on:
+  push:
+    branches: [amelioration-estimation-dvf]
   workflow_dispatch:
   schedule:
     - cron: "23 5 5 * *"
