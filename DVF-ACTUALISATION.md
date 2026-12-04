@@ -1,0 +1,1 @@
+Le fichier d'index `data/dvf-prices.json` est généré par GitHub Actions depuis la source ouverte DVF. Le workflow ajoute explicitement le fichier généré au commit, y compris lors de sa première création.

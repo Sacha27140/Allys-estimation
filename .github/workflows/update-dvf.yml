@@ -1,0 +1,50 @@
+name: Actualisation mensuelle des références DVF
+
+on:
+  push:
+    branches: [amelioration-estimation-dvf]
+    paths-ignore:
+      - data/dvf-prices.json
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 5 * *"
+
+concurrency:
+  group: allys-dvf-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-dvf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Vérifier la syntaxe JavaScript du formulaire
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>(.*?)</script>", html, re.S)
+          if not match:
+              raise SystemExit("Script JavaScript introuvable")
+          Path("/tmp/allys-estimation.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/allys-estimation.js
+      - name: Construire l'index communal DVF
+        run: python3 scripts/build_dvf_index.py
+      - name: Enregistrer les nouvelles données si elles ont changé
+        run: |
+          git add data/dvf-prices.json
+          if git diff --cached --quiet; then
+            echo "Aucune évolution des données DVF."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Actualisation mensuelle des références DVF"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push
+          fi
