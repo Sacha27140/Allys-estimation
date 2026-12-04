@@ -46,14 +46,7 @@ def main():
         house_sales = int(number(row, "ventes_maison", "ventes_maisons"))
         apt_sales = int(number(row, "ventes_appartement", "ventes_appartements"))
         key = norm(city) + "|" + dep
-        rows.append((key, {
-            "maison": houses,
-            "appartement": apartments,
-            "ventes_maison": house_sales,
-            "ventes_appartement": apt_sales,
-            "code_insee": insee,
-            "commune": city
-        }))
+        rows.append((key, [houses, apartments, house_sales, apt_sales]))
     if not rows:
         raise RuntimeError("Aucune commune reconnue dans le fichier DVF : vérifiez les noms de colonnes.")
     data = {
