@@ -20,12 +20,12 @@ jobs:
         run: python3 scripts/build_dvf_index.py
       - name: Enregistrer les nouvelles données si elles ont changé
         run: |
-          if git diff --quiet -- data/dvf-prices.json; then
+          git add data/dvf-prices.json
+          if git diff --cached --quiet; then
             echo "Aucune évolution des données DVF."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/dvf-prices.json
             git commit -m "Actualisation mensuelle des références DVF"
             git push
           fi
