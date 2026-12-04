@@ -16,6 +16,18 @@ jobs:
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
+      - name: Vérifier la syntaxe JavaScript du formulaire
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>(.*?)</script>", html, re.S)
+          if not match:
+              raise SystemExit("Script JavaScript introuvable")
+          Path("/tmp/allys-estimation.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/allys-estimation.js
       - name: Construire l'index communal DVF
         run: python3 scripts/build_dvf_index.py
       - name: Enregistrer les nouvelles données si elles ont changé
