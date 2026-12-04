@@ -1,6 +1,10 @@
 name: Actualisation mensuelle des références DVF
 
 on:
+  push:
+    branches: [amelioration-estimation-dvf]
+    paths-ignore:
+      - data/dvf-prices.json
   workflow_dispatch:
   schedule:
     - cron: "23 5 5 * *"
